@@ -1,0 +1,17 @@
+# Dependencies (re-install with `npm install`)
+node_modules/
+
+# Local runtime logs
+*.log
+server_log.txt
+npm_log.txt
+winget_log.txt
+git_install_log.txt
+warn_test_out.txt
+dbg.txt
+api_test.json
+api2.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

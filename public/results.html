@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analysis Results — SCAMRADAR</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🛡️</text></svg>" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">🛡️</span>
+      <span class="brand-name">SCAM<b>RADAR</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="/" data-i18n="nav_home">Home</a>
+      <a href="/investigate" data-i18n="nav_investigate">Investigate</a>
+      <a href="/investigate#tips" data-i18n="nav_tips">Safety Tips</a>
+      <a href="/api/rules" target="_blank" rel="noopener" data-i18n="nav_rules">Rulebook</a>
+      <div class="lang-switch" id="langSwitch">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ms">BM</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1 class="page-title" data-i18n="res_title">📊 Analysis Results</h1>
+    <p class="page-sub" data-i18n="res_sub">The trap, exposed. Every matched rule is shown with its explanation.</p>
+
+    <div id="emptyState" class="panel hidden">
+      <p data-i18n="res_empty">No result to display. Please analyse a message first.</p>
+      <a class="btn btn-primary" href="/investigate" data-i18n="res_go">Go to investigation</a>
+    </div>
+
+    <div id="resultArea" class="hidden">
+      <!-- Verdict -->
+      <section class="panel verdict-panel" id="verdictPanel">
+        <div class="verdict-left">
+          <div class="risk-gauge" id="riskGauge">
+            <svg viewBox="0 0 120 120" class="gauge-svg">
+              <circle cx="60" cy="60" r="52" class="gauge-bg"/>
+              <circle cx="60" cy="60" r="52" class="gauge-fill" id="gaugeFill"/>
+            </svg>
+            <div class="gauge-num"><span id="scoreNum">0</span><small>/100</small></div>
+          </div>
+        </div>
+        <div class="verdict-right">
+          <div class="verdict-level" id="verdictLevel">—</div>
+          <p class="verdict-text" id="verdictText"></p>
+          <div class="verdict-disclaimer" id="verdictDisclaimer"></div>
+          <div class="verdict-meta" id="verdictMeta"></div>
+        </div>
+      </section>
+
+      <!-- Message preview -->
+      <section class="panel">
+        <h2 class="panel-title" data-i18n="res_msg_title">📄 Message investigated</h2>
+        <pre class="msg-preview" id="msgPreview"></pre>
+        <div class="link-warning" id="linkWarning" data-i18n="res_link_warn">
+          🚫 Any links above were NOT opened and will never be opened by SCAMRADAR.
+        </div>
+      </section>
+
+      <!-- Matched rules -->
+      <section class="panel">
+        <h2 class="panel-title" data-i18n="res_flags_title">🚩 Scam tactics exposed</h2>
+        <div id="flagList" class="flag-list"></div>
+        <div id="noFlags" class="no-flags hidden" data-i18n="res_noflags">
+          ✅ No known scam rules matched — but stay alert. Scammers evolve; rules can't catch everything.
+        </div>
+        <div class="heuristic-note" data-i18n="res_heuristic">
+          ℹ️ These findings are heuristic signals — indicators to check, not proof of fraud. Read each one and judge for yourself.
+        </div>
+      </section>
+
+      <!-- Recommended actions -->
+      <section class="panel">
+        <h2 class="panel-title" data-i18n="res_next_title">✅ What to do next</h2>
+        <ul class="tip-list" id="nextSteps"></ul>
+      </section>
+
+      <!-- Family Shield sharing -->
+      <section class="panel shield-panel">
+        <h2 class="panel-title">🛡️ <span data-i18n="res_shield_title">Family Shield</span></h2>
+        <p class="shield-desc" data-i18n="res_shield_desc">
+          Create a safe report to warn your family. The share link contains
+          <b>only the risk score and which rules matched</b> — never the message text itself.
+        </p>
+        <div class="shield-actions">
+          <button class="btn btn-primary" id="protectBtn">🛡️ <span data-i18n="res_protect">Protect My Family</span></button>
+          <button class="btn btn-ghost" id="shareBtn">🔗 <span data-i18n="res_share">Create Family Shield link</span></button>
+          <a class="btn btn-ghost hidden" id="openShieldBtn" href="#" target="_blank" rel="noopener">👀 <span data-i18n="res_preview">Preview shield card</span></a>
+        </div>
+        <div class="share-output hidden" id="shareOutput"></div>
+
+        <div id="warningArea" class="warning-area hidden">
+          <div class="warning-lang-row">
+            <span class="field-label" data-i18n="res_warn_lang">Warning language:</span>
+            <button class="lang-btn warn-lang active" data-wlang="en">English</button>
+            <button class="lang-btn warn-lang" data-wlang="ms">Bahasa Melayu</button>
+          </div>
+          <pre class="warning-text" id="warningText"></pre>
+          <div class="shield-actions">
+            <button class="btn btn-primary" id="copyWarnBtn">📋 <span data-i18n="res_warn_copy">Copy for WhatsApp</span></button>
+            <a class="btn btn-ghost" id="waBtn" href="#" target="_blank" rel="noopener">💬 <span data-i18n="res_warn_wa">Open in WhatsApp</span></a>
+          </div>
+          <div class="warn-note" data-i18n="res_warn_note">
+            ⚠️ This warning is a heuristic alert based on suspicious signs — it does not confirm the message is fraudulent.
+          </div>
+        </div>
+      </section>
+
+      <div class="result-actions">
+        <a class="btn btn-ghost" href="/investigate" data-i18n="res_again">↩️ Analyse another message</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div><b>SCAMRADAR</b> — <span data-i18n="slogan">Don't just detect the scam. Expose the trap.</span></div>
+  </footer>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/results.js"></script>
+</body>
+</html>
