@@ -2,6 +2,25 @@
 
 **Don't just detect the scam. Expose the trap.**
 
+## 🔴 Live Demo
+
+**Try it now: [https://scamradar-5sj2.onrender.com/](https://scamradar-5sj2.onrender.com/)**
+
+_(Hosted on Render's free tier — if the page takes ~30 seconds to load, the server is waking up. Open it once before demoing.)_
+
+## What is SCAMRADAR?
+
+SCAMRADAR helps Malaysian families investigate suspicious SMS, WhatsApp and
+email messages. Paste a message, press **Analyse**, and a transparent,
+rule-based engine checks it against 12 known scam patterns (urgency pressure,
+fake links, OTP requests, prize scams, threatening "officials", and more).
+It shows you the **exact phrases** that triggered each warning, explains the
+scam tactic behind it, recommends a safe next step, and rates the message
+Low / Medium / High risk. You can then generate a **Family Shield** warning —
+a WhatsApp-ready alert in English or Bahasa Melayu — to protect parents, kids
+and grandparents. The risk rating is a heuristic signal, never a confirmation
+of fraud, and no message content is ever stored.
+
 SCAMRADAR is a scam message investigation tool designed for Malaysian families.
 People receive suspicious SMS and WhatsApp messages but often struggle to
 identify manipulation tactics — SCAMRADAR exposes them.
