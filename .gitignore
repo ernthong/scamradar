@@ -8,9 +8,13 @@ npm_log.txt
 winget_log.txt
 git_install_log.txt
 warn_test_out.txt
+warn_out.txt
+engine_out.txt
 dbg.txt
 api_test.json
 api2.json
+api3.json
+api4.json
 
 # OS / editor noise
 .DS_Store

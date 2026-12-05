@@ -50,6 +50,10 @@
           <div class="verdict-level" id="verdictLevel">—</div>
           <p class="verdict-text" id="verdictText"></p>
           <div class="verdict-disclaimer" id="verdictDisclaimer"></div>
+          <div class="score-explainer" id="scoreExplainer">
+            <p id="scoreWhat"></p>
+            <p id="scoreContributes"></p>
+          </div>
           <div class="verdict-meta" id="verdictMeta"></div>
         </div>
       </section>
@@ -63,12 +67,13 @@
         </div>
       </section>
 
-      <!-- Matched rules -->
+      <!-- Scam Message X-Ray -->
       <section class="panel">
-        <h2 class="panel-title" data-i18n="res_flags_title">🚩 Scam tactics exposed</h2>
+        <h2 class="panel-title" data-i18n="res_flags_title">🔍 Scam Message X-Ray</h2>
         <div id="flagList" class="flag-list"></div>
-        <div id="noFlags" class="no-flags hidden" data-i18n="res_noflags">
-          ✅ No known scam rules matched — but stay alert. Scammers evolve; rules can't catch everything.
+        <div id="noFlags" class="no-flags hidden">
+          <p id="noFlagsHead"></p>
+          <p id="noFlagsBody" class="no-flags-body"></p>
         </div>
         <div class="heuristic-note" data-i18n="res_heuristic">
           ℹ️ These findings are heuristic signals — indicators to check, not proof of fraud. Read each one and judge for yourself.

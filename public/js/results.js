@@ -80,7 +80,18 @@ function render() {
   document.getElementById("verdictText").textContent = lang === "ms" ? r.verdict.ms : r.verdict.en;
   const disc = document.getElementById("verdictDisclaimer");
   disc.textContent = "ℹ️ " + (lang === "ms" ? r.disclaimer.ms : r.disclaimer.en);
-  document.getElementById("verdictMeta").textContent =
+
+  // score explainer: what the number is + which rules contributed
+  const se = r.scoreExplainer;
+  if (se) {
+    const s = se[lang] || se.en;
+    document.getElementById("scoreWhat").textContent =
+      (lang === "ms" ? "📊 Apakah maksud skor ini? " : "📊 What does this score mean? ") + s.what;
+    document.getElementById("scoreContributes").textContent = s.contributes;
+  }
+
+  const verdictMeta = document.getElementById("verdictMeta");
+  verdictMeta.textContent =
     (lang === "ms"
       ? "Enjin: " + r.engine + " • " + r.matchedRules + "/" + r.checkedRules + " peraturan sepadan"
       : "Engine: " + r.engine + " • " + r.matchedRules + "/" + r.checkedRules + " rules matched");
@@ -105,10 +116,18 @@ function render() {
   const allPhrases = r.findings.flatMap((f) => f.phrases || []);
   document.getElementById("msgPreview").innerHTML = highlightPhrases(data.text, allPhrases);
 
-  // findings
+  // findings (Scam Message X-Ray)
   const list = document.getElementById("flagList");
   list.innerHTML = "";
   if (r.findings.length === 0) {
+    const head = document.getElementById("noFlagsHead");
+    const body = document.getElementById("noFlagsBody");
+    head.textContent = lang === "ms"
+      ? "✅ Tiada tanda amaran dikesan — 0 daripada 12 peraturan sepadan."
+      : "✅ No warning signs detected — 0 of 12 rules matched.";
+    body.textContent = lang === "ms"
+      ? "Ini bermaksud tiada corak penipuan yang diketahui ditemui dalam teks tersebut — perkara ini biasa bagi perbualan biasa. Walau bagaimanapun, ini BUKAN jaminan mesej itu selamat: enjin ini hanya mengenali corak yang diketahui dan tidak boleh memahami konteks, tipu helah baharu, atau manipulasi halus. Sentiasa gunakan pertimbangan sendiri dan semak dengan saluran rasmi sebelum berkongsi maklumat atau wang."
+      : "This means none of the known scam patterns were found in the text — common for ordinary conversations. However, this is NOT a guarantee the message is safe: this engine only recognises known patterns and cannot understand context, new tricks, or subtle manipulation. Always use your own judgement and check with official channels before sharing information or money.";
     document.getElementById("noFlags").classList.remove("hidden");
   } else {
     r.findings.forEach((f, i) => {
@@ -119,11 +138,14 @@ function render() {
       const chips = (f.phrases || [])
         .map((p) => '<span class="phrase-chip">“' + esc(p) + "”</span>")
         .join("");
+      const tacticName = TACTIC_NAMES[f.category]
+        ? (lang === "ms" ? TACTIC_NAMES[f.category].ms : TACTIC_NAMES[f.category].en)
+        : f.category;
       item.innerHTML =
         '<div class="flag-id">' + esc(f.id) + "</div>" +
         '<div class="flag-body">' +
-        '<div class="flag-tag">[' + esc(f.category) + " • +" + esc(f.weight) + "]</div>" +
-        '<div class="phrase-row">' + chips + "</div>" +
+        '<div class="flag-tag">[' + esc(tacticName) + " • +" + esc(f.weight) + "]</div>" +
+        '<div class="phrase-row"><span class="phrase-label">' + (lang === "ms" ? "Frasa dikesan:" : "Exact phrase:") + "</span>" + chips + "</div>" +
         "<p><b>" + (lang === "ms" ? "Kenapa membimbangkan:" : "Why it's concerning:") +
         "</b> " + esc(lang === "ms" ? f.why.ms : f.why.en) + "</p>" +
         '<p class="flag-advice"><b>' + (lang === "ms" ? "✅ Langkah selamat:" : "✅ Safe next step:") +

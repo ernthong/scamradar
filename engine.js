@@ -367,8 +367,8 @@ function analyseMessage(text) {
 
   const verdicts = {
     low: {
-      en: "LOW RISK — no strong scam patterns found. This is common for ordinary conversation. Note: heuristics can miss new tricks, so stay careful with links and personal data.",
-      ms: "RISIKO RENDAH — tiada corak penipuan yang kukuh ditemui. Ini biasa bagi perbualan biasa. Nota: heuristik mungkin terlepas tipu helah baharu, jadi kekal berhati-hati dengan pautan dan maklumat peribadi.",
+      en: "LOW RISK — none of the 12 known scam patterns were found in this text. This often means an ordinary conversation, but it is NOT a safety guarantee: this engine only recognises known patterns and can miss new tricks, context, or subtle manipulation. Never treat a low score as permission to share OTPs, money, or personal data.",
+      ms: "RISIKO RENDAH — tiada satu pun daripada 12 corak penipuan yang dikenali ditemui dalam teks ini. Ini selalunya bermaksud perbualan biasa, tetapi ia BUKAN jaminan keselamatan: enjin ini hanya mengenali corak yang diketahui dan boleh terlepas tipu helah baharu, konteks, atau manipulasi halus. Jangan jadikan skor rendah sebagai kebenaran untuk berkongsi OTP, wang, atau maklumat peribadi.",
     },
     medium: {
       en: "MEDIUM RISK — some suspicious signs exist, but they can also appear in legitimate messages. Verify each finding below before taking any action.",
@@ -419,16 +419,40 @@ function analyseMessage(text) {
     },
   };
 
+  // Explain the score: what it is, how it was built. The phrase weights are
+  // shown to the user so the number is never a black box.
+  const scoreExplainer = {
+    en: {
+      what: "This score is a RULE-BASED SIGNAL SCORE, not a probability of fraud. Each matched rule adds a fixed number of points (shown per rule below) and the total is capped at 100. A single match is capped lower — one keyword alone is a hint, not proof. The score measures how many scam-tactic signals are present, not how likely fraud is.",
+      contributes:
+        findings.length === 0
+          ? "No rules matched, so no points were added. The score of 0 means 'no known signals found', not 'verified safe'."
+          : "The score is the sum of these rule contributions: " +
+            findings.map((f) => f.id + " (" + f.category + ", +" + f.weight + ")").join(", ") +
+            (rawScore > 100 ? ", then capped at 100." : "."),
+    },
+    ms: {
+      what: "Skor ini adalah SKOR ISYARAT BERASASKAN PERATURAN, bukan kebarangkalian penipuan. Setiap peraturan yang sepadan menambah mata tetap (ditunjukkan bagi setiap peraturan di bawah) dan jumlahnya dibatasi pada 100. Satu padanan sahaja dibatasi lebih rendah — satu kata kunci sahaja adalah petunjuk, bukan bukti. Skor mengukur berapa banyak isyarat taktik penipuan wujud, bukan betapa berkemungkinan penipuan berlaku.",
+      contributes:
+        findings.length === 0
+          ? "Tiada peraturan sepadan, jadi tiada mata ditambah. Skor 0 bermaksud 'tiada isyarat dikenali ditemui', bukan 'disahkan selamat'."
+          : "Skor ini ialah jumlah sumbangan peraturan berikut: " +
+            findings.map((f) => f.id + " (" + f.category + ", +" + f.weight + ")").join(", ") +
+            (rawScore > 100 ? ", kemudian dibatasi pada 100." : "."),
+    },
+  };
+
   return {
     score,
     level,
     verdict: verdicts[level],
+    scoreExplainer,
     disclaimer,
     nextSteps: nextSteps[level],
     findings,
     checkedRules: rules.length,
     matchedRules: matched,
-    engine: "SCAMRADAR Investigation Engine v2.0 (transparent rule-based heuristic — not AI, not a probability)",
+    engine: "SCAMRADAR Investigation Engine v2.1 (transparent rule-based heuristic — not AI, not a probability)",
   };
 }
 

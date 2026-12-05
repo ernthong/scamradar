@@ -43,6 +43,7 @@ const I18N = {
     ex_bank: "Fake bank",
     ex_parcel: "Fake parcel",
     ex_prize: "Prize scam",
+    ex_harmless: "Harmless chat",
     inv_btn: "Analyse message",
     inv_privacy:
       "🔒 Analysed in your browser & server memory only — nothing is saved. Suspicious links are never opened.",
@@ -62,7 +63,7 @@ const I18N = {
     res_go: "Go to investigation",
     res_msg_title: "📄 Message investigated",
     res_link_warn: "🚫 Any links above were NOT opened and will never be opened by SCAMRADAR.",
-    res_flags_title: "🚩 Scam tactics exposed",
+    res_flags_title: "🔍 Scam Message X-Ray",
     res_noflags: "✅ No known scam rules matched — but stay alert. Scammers evolve; rules can't catch everything.",
     res_heuristic: "ℹ️ These findings are heuristic signals — indicators to check, not proof of fraud. Read each one and judge for yourself.",
     res_next_title: "✅ What to do next",
@@ -128,6 +129,7 @@ const I18N = {
     ex_bank: "Bank palsu",
     ex_parcel: "Pakej palsu",
     ex_prize: "Penipuan hadiah",
+    ex_harmless: "Perbualan biasa",
     inv_btn: "Analisis mesej",
     inv_privacy:
       "🔒 Dianalisis dalam memori pelayar & pelayan sahaja — tiada apa-apa disimpan. Pautan mencurigakan tidak pernah dibuka.",
@@ -147,7 +149,7 @@ const I18N = {
     res_go: "Ke halaman siasatan",
     res_msg_title: "📄 Mesej yang disiasat",
     res_link_warn: "🚫 Sebarang pautan di atas TIDAK dibuka dan tidak akan pernah dibuka oleh SCAMRADAR.",
-    res_flags_title: "🚩 Taktik penipuan didedahkan",
+    res_flags_title: "🔍 Sinar-X Mesej Penipuan",
     res_noflags: "✅ Tiada peraturan penipuan sepadan — tetapi kekal berwaspada. Penipu sentiasa berubah; peraturan tidak boleh menangkap semuanya.",
     res_heuristic: "ℹ️ Penemuan ini adalah petunjuk heuristik — indikator untuk disemak, bukan bukti penipuan. Baca setiap satu dan nilai sendiri.",
     res_next_title: "✅ Langkah seterusnya",

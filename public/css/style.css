@@ -438,6 +438,26 @@ mark.ph {
   border-top: 1px dashed var(--border);
   padding-top: 12px;
 }
+.score-explainer {
+  margin-top: 10px;
+  background: var(--navy-800);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  color: var(--text-dim);
+}
+.score-explainer p + p { margin-top: 8px; }
+.score-explainer p:first-child { color: var(--amber); }
+.phrase-label {
+  color: var(--text-dim);
+  font-size: 0.78rem;
+  align-self: center;
+  margin-right: 2px;
+}
+.chip-safe { border-color: rgba(46, 204, 113, 0.4); color: var(--green); }
+.chip-safe:hover { border-color: var(--green); color: var(--green); }
+.no-flags-body { margin-top: 8px; opacity: 0.9; }
 
 .shield-panel { border-color: rgba(255, 179, 0, 0.3); }
 .shield-desc { color: var(--text-dim); font-size: 0.92rem; margin-bottom: 16px; }
