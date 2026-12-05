@@ -1,9 +1,18 @@
-# 🛡️ SCAMRADAR
+# SCAMRADAR
 
-**"Don't just detect the scam. Expose the trap."**
+**Don't just detect the scam. Expose the trap.**
 
-A web app for Malaysian families to investigate suspicious SMS, WhatsApp and
-email messages, understand the scam tactics used, and warn each other.
+SCAMRADAR is a scam message investigation tool designed for Malaysian families.
+People receive suspicious SMS and WhatsApp messages but often struggle to
+identify manipulation tactics — SCAMRADAR exposes them.
+
+## Features
+- Suspicious message analysis (transparent, rule-based engine — 12 rules)
+- Scam tactic explanations with the exact phrases highlighted
+- Safe next-step recommendations for every finding
+- Bahasa Melayu and English throughout
+- Family Shield: WhatsApp-ready family warnings (EN/BM) with copy button
+- Risk levels Low / Medium / High (heuristic — clearly disclosed, not a probability)
 
 ## How to run
 
@@ -21,7 +30,7 @@ Then open **http://localhost:3000** in your browser.
 |------|-----|--------------|
 | Home | `/` | Landing page with hero, how-it-works, live stats |
 | Investigate | `/investigate` | Paste a message + Analyse button + example scam messages + family safety tips |
-| Results | `/results` | Animated risk gauge, verdict, every matched rule explained, what to do next |
+| Results | `/results` | Animated risk gauge, verdict, matched rules explained with highlighted phrases, what to do next |
 | Family Shield | `/shield?d=...` | Safe, shareable report card for your family (score + rule IDs only, **never** the message text) |
 | API | `/api/analyse` (POST), `/api/rules` (GET) | The transparent rule engine as JSON |
 
@@ -35,12 +44,21 @@ Then open **http://localhost:3000** in your browser.
 - **Never opens links** — links found in messages are displayed as plain text only.
 - **EN / BM** — Bahasa Melayu & English, switch with the EN/BM buttons (saved in localStorage).
 
+## Tests
+
+```bash
+node test-engine.js          # 5 fictional messages incl. harmless family chat
+node test-shield-warning.js  # Family Shield warning generator, EN + BM
+```
+
 ## Project structure
 
 ```
 scamradar/
 ├── server.js              # Express server (routes only)
 ├── engine.js              # 12 transparent scam-detection rules
+├── test-engine.js         # Engine test suite (5 fictional messages)
+├── test-shield-warning.js # Family Shield warning tests (EN/BM)
 ├── public/
 │   ├── index.html         # Homepage
 │   ├── investigate.html   # Investigation page
@@ -50,6 +68,9 @@ scamradar/
 │   └── js/                # i18n (EN/BM), page logic
 └── package.json
 ```
+
+## Status
+Currently in development.
 
 ## Disclaimer
 
